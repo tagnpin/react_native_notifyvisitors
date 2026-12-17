@@ -88,6 +88,15 @@ For React Native SwiftPM, open the app's Xcode project. For CocoaPods, open the 
 ios/<YourReactNativeAppName>.xcworkspace
 ```
 
+### Push Category (Required)
+
+Both **Simplified Integration** and **Manual Integration** require this entry in the top-level `<dict>` of the main app's `Info.plist`.
+
+```xml
+<key>nvPushCategory</key>
+<string>nvpush</string>
+```
+
 ### Simplified Integration (4.9.0 and later)
 
 Pass your Brand ID and Secret Key to `NVConfiguration` when you [register the SDK](#option-1-simplified-integration-recommended). You do not need to add `nvBrandID` or `nvSecretKey` to `Info.plist` for SDK initialization.
@@ -102,18 +111,14 @@ Pass your Brand ID and Secret Key to `NVConfiguration` when you [register the SD
 
 <key>nvSecretKey</key>
 <string>YOUR_SECRET_KEY</string>
-
-<key>nvPushCategory</key>
-<string>nvpush</string>
 ```
 
-### SDK Configuration
+### Manual Integration Credentials
 
 | Key              | Type   | Description                                                  |
 | ---------------- | ------ | ------------------------------------------------------------ |
 | `nvBrandID`      | Number | Your NotifyVisitors Brand ID                                 |
 | `nvSecretKey`    | String | Your NotifyVisitors Secret Key                               |
-| `nvPushCategory` | String | Push notification category. Use the default value: `nvpush`. |
 
 > **Tip**
 >
