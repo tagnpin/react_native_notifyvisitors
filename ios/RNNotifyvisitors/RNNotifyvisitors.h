@@ -1,6 +1,7 @@
 #if __has_include(<notifyvisitors/notifyvisitors.h>)
 #import <notifyvisitors/notifyvisitors.h>
 #elif __has_include("notifyvisitors.h")
+// The CocoaPods bridge uses bundled headers when the app links the SDK via SwiftPM.
 #import "notifyvisitors.h"
 #else
 #import "../notifyvisitors.h"
