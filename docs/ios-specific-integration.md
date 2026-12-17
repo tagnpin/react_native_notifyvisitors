@@ -63,7 +63,7 @@ The plugin's `Package.swift` uses React Native's generated `xcframeworks` packag
 
 ### CocoaPods bridge with SwiftPM SDKs (optional)
 
-Starting with plugin 4.9.1 plugin can supply native dependency using Swift Package Manager. CocoaPods still installs the React Native bridge. Use Xcode 26 or later with Swift tools 6.2 and a React Native version with the `spm_dependency` helper.
+Starting with 4.9.1, you can keep the React Native bridge on CocoaPods and use SwiftPM for both native SDKs. Use Xcode 26 or later with Swift tools 6.2.
 
 1. In `ios/Podfile`, add this line above the first app target, before `use_native_modules!`. Keep the existing `react_native_post_install` call.
 
@@ -71,12 +71,15 @@ Starting with plugin 4.9.1 plugin can supply native dependency using Swift Packa
    ENV['NOTIFYVISITORS_USE_SPM'] = '1'
    ```
 
-2. Remove any explicit `pod 'notifyvisitors'` and `pod 'notifyvisitorsNudges'` entries from the main app target. Run `npx pod-install ios` from the app root.
-3. Open the app's `.xcworkspace`. In **File → Add Package Dependencies**, select the **app project** and use `https://github.com/tagnpin/nvecta-ios-sdk.git` with **Exact Version** `1.0.9`. If the app project already references this package, reuse it at that version.
-4. Assign **notifyvisitors** and **notifyvisitorsNudges** to each main app target using the plugin. The Podfile flag lets the bridge compile. The app target needs both products so Xcode embeds the dynamic frameworks at launch. Leave `NVECTASDK` unselected because it also includes `notifyvisitors`. Keep the notification service extension configuration separate.
-5. Build the app and check that its `.app/Frameworks` folder contains `notifyvisitors.framework` and `notifyvisitorsNudges.framework`. Keep your existing AppDelegate imports, SDK initialization and JavaScript calls.
+2. Remove any explicit `pod 'notifyvisitors'` and `pod 'notifyvisitorsNudges'` entries from the app target. Run `npx pod-install ios` from the app root.
 
-To return to CocoaPods, remove the Swift package products from the app target, remove the Podfile flag and rerun `npx pod-install ios`. Keep any package products used by other targets.
+During installation, the plugin adds or reuses [nvecta-ios-sdk](https://github.com/tagnpin/nvecta-ios-sdk) at exact version `1.0.9` and links **notifyvisitors** and **notifyvisitorsNudges** to each iOS app target using the bridge. No manual Xcode setup is required. Keep the notification service extension configuration separate.
+
+If the project already uses a different package version or links the overlapping `NVECTASDK` product, resolve the conflict before rerunning the install.
+
+> **Archiving:** Use the scheme's Archive configuration or specify an existing build configuration such as `-configuration Release` in CI. An undefined configuration can cause duplicate XCFramework signatures.
+
+To return to CocoaPods, remove the Podfile flag, unlink both products from the app target in Xcode and rerun `npx pod-install ios`. Keep any package products used by other targets.
 
 ---
 

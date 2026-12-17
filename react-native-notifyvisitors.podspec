@@ -24,21 +24,23 @@ Pod::Spec.new do |s|
 
   # Keep existing installs on CocoaPods unless the host Podfile opts in.
   if ENV['NOTIFYVISITORS_USE_SPM'] == '1' || (defined?($RNNotifyVisitorsUseSPM) && $RNNotifyVisitorsUseSPM == true)
-    unless respond_to?(:spm_dependency, true)
-      raise Pod::Informative, 'NotifyVisitors requires React Native’s spm_dependency helper. Load react_native_pods.rb or unset the SwiftPM opt-in to use CocoaPods.'
-    end
+    require_relative 'scripts/notifyvisitors_spm'
 
-    # Share the app's device build directory so Xcode stages each SwiftPM
-    # XCFramework signature only once when archiving the bridge and app.
+    # Only the host app links the SwiftPM products. Registering them again
+    # on the pod can produce duplicate XCFramework signatures during archive.
+    # Compile the static bridge against the matching 1.0.9 headers shipped here.
+    frameworks = %w[notifyvisitors notifyvisitorsNudges]
+    s.preserve_paths = frameworks.map { |name| "ios/#{name}.xcframework/**/Headers/*.h" }
     s.pod_target_xcconfig = {
-      'CONFIGURATION_BUILD_DIR[sdk=iphoneos*]' => '$(PODS_CONFIGURATION_BUILD_DIR)'
+      'NV_SDK_SLICE' => 'ios-arm64',
+      'NV_SDK_SLICE[sdk=iphonesimulator*]' => 'ios-arm64_x86_64-simulator',
+      'NV_SDK_SLICE[sdk=macosx*]' => 'ios-arm64_x86_64-maccatalyst',
+      'NV_SDK_HEADERS' => 'Headers',
+      'NV_SDK_HEADERS[sdk=macosx*]' => 'Versions/A/Headers',
+      'HEADER_SEARCH_PATHS' => frameworks.map { |name|
+        %Q("$(PODS_TARGET_SRCROOT)/ios/#{name}.xcframework/$(NV_SDK_SLICE)/#{name}.framework/$(NV_SDK_HEADERS)")
+      }.join(' ')
     }
-
-    spm_dependency(s,
-      url: 'https://github.com/tagnpin/nvecta-ios-sdk.git',
-      requirement: { kind: 'exactVersion', version: '1.0.9' },
-      products: ['notifyvisitors', 'notifyvisitorsNudges']
-    )
   else
     s.dependency 'notifyvisitors', '9.0.3'
     s.dependency 'notifyvisitorsNudges', '0.0.3'

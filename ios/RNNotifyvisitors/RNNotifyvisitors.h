@@ -1,5 +1,7 @@
 #if __has_include(<notifyvisitors/notifyvisitors.h>)
 #import <notifyvisitors/notifyvisitors.h>
+#elif __has_include("notifyvisitors.h")
+#import "notifyvisitors.h"
 #else
 #import "../notifyvisitors.h"
 #endif
