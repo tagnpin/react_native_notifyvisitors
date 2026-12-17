@@ -1,5 +1,15 @@
 ## CHANGE LOG
 
+### Version 4.9.1 _(December 17, 2026)_
+
+---
+
+- iOS Updates:
+  - Added React Native SwiftPM autolinking and optional SwiftPM SDKs for CocoaPods apps. Both use `notifyvisitors` and `notifyvisitorsNudges` from `nvecta-ios-sdk` 1.0.9. Existing CocoaPods apps need no changes.
+  - System events optimised
+- Minor bug fixes
+- Code optimisation and performance enhancement.
+
 ### Version 4.9.0 _(November 18, 2026)_
 
 ---

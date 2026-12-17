@@ -22,8 +22,26 @@ Pod::Spec.new do |s|
   # REQUIRED: Ensure you have the following in your project's Podfile
   # pod 'React', :path => '../node_modules/react-native/'
 
-  # The Native Notifyvisitors-iOS-SDK from cocoapods.
-  s.dependency 'notifyvisitors', '9.0.1'
-  s.dependency 'notifyvisitorsNudges', '0.0.3'
+  # Keep existing installs on CocoaPods unless the host Podfile opts in.
+  if ENV['NOTIFYVISITORS_USE_SPM'] == '1' || (defined?($RNNotifyVisitorsUseSPM) && $RNNotifyVisitorsUseSPM == true)
+    unless respond_to?(:spm_dependency, true)
+      raise Pod::Informative, 'NotifyVisitors requires React Native’s spm_dependency helper. Load react_native_pods.rb or unset the SwiftPM opt-in to use CocoaPods.'
+    end
+
+    # Share the app's device build directory so Xcode stages each SwiftPM
+    # XCFramework signature only once when archiving the bridge and app.
+    s.pod_target_xcconfig = {
+      'CONFIGURATION_BUILD_DIR[sdk=iphoneos*]' => '$(PODS_CONFIGURATION_BUILD_DIR)'
+    }
+
+    spm_dependency(s,
+      url: 'https://github.com/tagnpin/nvecta-ios-sdk.git',
+      requirement: { kind: 'exactVersion', version: '1.0.9' },
+      products: ['notifyvisitors', 'notifyvisitorsNudges']
+    )
+  else
+    s.dependency 'notifyvisitors', '9.0.3'
+    s.dependency 'notifyvisitorsNudges', '0.0.3'
+  end
 
 end

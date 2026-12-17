@@ -17,6 +17,13 @@ This guide covers:
 - Handling notification callbacks
 - Rich notifications using Notification Service Extension
 
+> **Important**
+>
+> Both [iOS integration methods](./ios-specific-integration.md#appdelegate-integration) require push registration and Xcode capabilities.
+>
+> - **Simplified Integration (4.9.0 and later):** After `nvRegister(withConfiguration:)`, register for push notifications. The SDK handles APNs registration callbacks and notification delegate forwarding automatically.
+> - **Manual Integration:** After `nvInitialize()`, register for push notifications and forward the callbacks shown below.
+
 ---
 
 ## Prerequisites
@@ -72,20 +79,19 @@ The iOS application must:
 
 - Register for remote notifications
 - Enable Push Notification capabilities
-- Forward notification delegates to the plugin
+- Forward APNs and notification callbacks to the plugin (Manual Integration only)
 - Configure a Notification Service Extension (recommended)
 
 ### 2.1 Register for Push Notifications
 
-Import the User Notifications framework and adopt the `UNUserNotificationCenterDelegate` protocol.
+Import the User Notifications framework and add `UNUserNotificationCenterDelegate` to your existing React Native `AppDelegate`. If it already conforms, skip this declaration.
 
 ### Swift
 
 ```swift
 import UserNotifications
 
-@main
-class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterDelegate
+extension AppDelegate: UNUserNotificationCenterDelegate {}
 ```
 
 <details>
@@ -102,7 +108,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
 
 <br>
 
-After initializing the SDK in `didFinishLaunchingWithOptions`, register for push notifications.
+For **both integration methods**, add the following code once in `didFinishLaunchingWithOptions`, immediately after SDK initialization and before returning from the method.
 
 ### Swift
 
@@ -125,7 +131,11 @@ RNNotifyvisitors.registerPush(withDelegate: self, app: application, launchOption
 
 ### Forward APNs Registration Callbacks
 
-Forward the following callbacks to the SDK.
+> **Manual Integration only**
+>
+> With Simplified Integration, skip these callbacks and continue to [Configure Xcode Capabilities](#22-configure-xcode-capabilities).
+
+For Manual Integration, forward the following callbacks to the SDK.
 
 #### Swift
 
@@ -194,7 +204,11 @@ These capabilities are required for reliable push notification delivery and back
 
 ## 2.3 Forward Notification Delegates
 
-Forward all notification callbacks to the SDK.
+> **Manual Integration only**
+>
+> With Simplified Integration, the SDK handles these callbacks automatically. Continue to [Enable Rich Notifications](#3-enable-rich-notifications-recommended) or [Verify Integration](#4-verify-integration).
+
+For Manual Integration, forward the following notification callbacks to the SDK. If your app already implements a callback, merge the NVECTA call into it and call each completion handler exactly once.
 
 ### Swift
 
@@ -221,6 +235,7 @@ func userNotificationCenter(
     withCompletionHandler completionHandler: @escaping () -> Void
 ) {
     RNNotifyvisitors.didReceive(response)
+    completionHandler()
 }
 ```
 
@@ -247,6 +262,7 @@ didReceiveNotificationResponse:(UNNotificationResponse *)response
          withCompletionHandler:(void (^)(void))completionHandler {
 
     [RNNotifyvisitors didReceiveNotificationResponse: response];
+    completionHandler();
 }
 ```
 
