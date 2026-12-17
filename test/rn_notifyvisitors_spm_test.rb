@@ -1,9 +1,9 @@
 require 'cocoapods'
 require 'minitest/autorun'
 require 'tmpdir'
-require_relative '../scripts/notifyvisitors_spm'
+require_relative '../scripts/rn_notifyvisitors_spm'
 
-class NotifyVisitorsSPMTest < Minitest::Test
+class RNNotifyVisitorsSPMTest < Minitest::Test
   Aggregate = Struct.new(:name, :platform, :specs, :user_targets)
   Installer = Struct.new(:aggregate_targets)
 

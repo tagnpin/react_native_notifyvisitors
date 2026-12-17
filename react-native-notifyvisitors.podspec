@@ -24,7 +24,7 @@ Pod::Spec.new do |s|
 
   # Keep existing installs on CocoaPods unless the host Podfile opts in.
   if ENV['NOTIFYVISITORS_USE_SPM'] == '1' || (defined?($RNNotifyVisitorsUseSPM) && $RNNotifyVisitorsUseSPM == true)
-    require_relative 'scripts/notifyvisitors_spm'
+    require_relative 'scripts/rn_notifyvisitors_spm'
 
     # Only the host app links the SwiftPM products. Registering them again
     # on the pod can produce duplicate XCFramework signatures during archive.
