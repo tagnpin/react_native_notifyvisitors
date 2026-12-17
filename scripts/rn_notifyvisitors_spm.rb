@@ -1,4 +1,4 @@
-# Loaded only by the CocoaPods bridge's SwiftPM opt-in.
+# Loaded only by the React Native CocoaPods bridge's SwiftPM opt-in.
 module RNNotifyVisitorsSPM
   URL = 'https://github.com/tagnpin/nvecta-ios-sdk.git'.freeze
   VERSION = '1.0.9'.freeze
