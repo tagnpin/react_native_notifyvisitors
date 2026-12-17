@@ -52,7 +52,7 @@ For Android-specific integration steps, please refer to our technical [Android](
 
 ### 🍎 iOS Setup
 
-For iOS-specific integration steps, please refer to our technical [iOS](/docs/ios-specific-integration.md) documentation.
+Starting with `react-native-notifyvisitors` 4.9.0, you can use **Simplified Integration** on iOS. Existing apps can continue using **Manual Integration**. The [iOS setup guide](/docs/ios-specific-integration.md) covers both methods, CocoaPods, and the SwiftPM options available from 4.9.1.
 
 <br>
 

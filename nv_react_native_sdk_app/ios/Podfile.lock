@@ -8,9 +8,7 @@ PODS:
   - hermes-engine (0.82.0):
     - hermes-engine/Pre-built (= 0.82.0)
   - hermes-engine/Pre-built (0.82.0)
-  - notifyvisitors (9.0.1)
   - notifyvisitorsNotificationService (2.0.0)
-  - notifyvisitorsNudges (0.0.3)
   - RCT-Folly (2024.11.18.00):
     - boost
     - DoubleConversion
@@ -1813,9 +1811,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - SocketRocket
     - Yoga
-  - react-native-notifyvisitors (4.9.0):
-    - notifyvisitors (= 9.0.1)
-    - notifyvisitorsNudges (= 0.0.3)
+  - react-native-notifyvisitors (4.9.1):
     - React (< 1.0.0, >= 0.13.0)
   - react-native-safe-area-context (5.6.2):
     - boost
@@ -2769,9 +2765,7 @@ DEPENDENCIES:
 
 SPEC REPOS:
   trunk:
-    - notifyvisitors
     - notifyvisitorsNotificationService
-    - notifyvisitorsNudges
     - SocketRocket
 
 EXTERNAL SOURCES:
@@ -2953,9 +2947,7 @@ SPEC CHECKSUMS:
   fmt: a40bb5bd0294ea969aaaba240a927bd33d878cdd
   glog: 5683914934d5b6e4240e497e0f4a3b42d1854183
   hermes-engine: 8642d8f14a548ab718ec112e9bebdfdd154138b5
-  notifyvisitors: b5b02b76a5014c775b4049371addb2d7443fe477
   notifyvisitorsNotificationService: 757634715cc2f15fa0c165150551de719b6f9673
-  notifyvisitorsNudges: 5d1d931d1c09107a0fa5d7cfc388ee3cc2e68cf2
   RCT-Folly: 846fda9475e61ec7bcbf8a3fe81edfcaeb090669
   RCTDeprecation: 22bf66112da540a7d40e536366ddd8557934fca1
   RCTRequired: a0ed4dc41b35f79fbb6d8ba320e06882a8c792cf
@@ -2990,7 +2982,7 @@ SPEC CHECKSUMS:
   React-Mapbuffer: 499069c3dcd4b438a70fcc2a65e8a4185ea9170b
   React-microtasksnativemodule: f0238469cb9894fd18c419137d312665b8fc05b3
   react-native-get-random-values: e2acf4070fe4b7325705a05af047449637a27a21
-  react-native-notifyvisitors: 9d46ccae93b18aec0f6336fb182cae7d7b640e95
+  react-native-notifyvisitors: b2f0bb56f215409a787c5a65ef3ac6a7de2d69c1
   react-native-safe-area-context: c00143b4823773bba23f2f19f85663ae89ceb460
   React-NativeModulesApple: 628df250681ccb569bd203494ed5187269580d6f
   React-oscompat: 80ca388c4831481cd03a6b45ecfc82739ca9a95e
@@ -3035,6 +3027,6 @@ SPEC CHECKSUMS:
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
   Yoga: edeb9900b9e5bb5b27b9a6a2d5914e4fe4033c1b
 
-PODFILE CHECKSUM: 182a014657a049f278afea0aed0229e574023531
+PODFILE CHECKSUM: a3c584c75f5d3222a9a6f96f63151e6b78ef8a77
 
-COCOAPODS: 1.15.2
+COCOAPODS: 1.16.2
