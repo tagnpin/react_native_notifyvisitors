@@ -487,7 +487,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.notifyvisitors.rn.sdkapp;
 				PRODUCT_NAME = nv_react_native_sdk_app;
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = nv_rn_sdkapp_ios_adHoc_profile;
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = nv_rn_sdkapp_ios_release_profile;
 				SWIFT_OBJC_BRIDGING_HEADER = "nv_react_native_sdk_app-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -581,7 +581,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.notifyvisitors.rn.sdkapp.notifyvisitorsServiceExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = nv_rn_sdkapp_service_ext_ios_adHoc_profile;
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = nv_rn_sdkapp_service_ext_ios_release_profile;
 				SKIP_INSTALL = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_EMIT_LOC_STRINGS = YES;
