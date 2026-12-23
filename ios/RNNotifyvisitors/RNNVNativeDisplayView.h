@@ -10,6 +10,8 @@
 
 #if __has_include(<notifyvisitorsNudges/notifyvisitorsNudges-Swift.h>)
 #import <notifyvisitorsNudges/notifyvisitorsNudges-Swift.h>
+#elif __has_include("notifyvisitorsNudges-Swift.h")
+#import "notifyvisitorsNudges-Swift.h"
 #else
 #import "../notifyvisitorsNudges-Swift.h"
 #endif

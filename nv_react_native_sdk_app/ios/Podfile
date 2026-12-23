@@ -8,6 +8,9 @@ require Pod::Executable.execute_command('node', ['-p',
 platform :ios, min_ios_version_supported
 prepare_react_native_project!
 
+# Keep the React Native bridge in CocoaPods and get both native SDKs from SwiftPM.
+ENV['NOTIFYVISITORS_USE_SPM'] = '1'
+
 linkage = ENV['USE_FRAMEWORKS']
 if linkage != nil
   Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
@@ -64,7 +67,7 @@ post_install do |installer|
         # Prevent fmt from defining FMT_CONSTEVAL as consteval on Apple Clang
         patched = contents.gsub('#  define FMT_CONSTEVAL consteval', '#  define FMT_CONSTEVAL')
         patched = patched.gsub('#define FMT_CONSTEVAL consteval', '#define FMT_CONSTEVAL')
-        File.write(header, patched)
+        File.write(header, patched) unless patched == contents
       end
     end
   end

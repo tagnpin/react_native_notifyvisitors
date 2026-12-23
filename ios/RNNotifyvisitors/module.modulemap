@@ -1,0 +1,5 @@
+module RNNotifyvisitors {
+    header "RNNotifyvisitors.h"
+    header "RNNVExtensionService.h"
+    export *
+}

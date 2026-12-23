@@ -1,8 +1,11 @@
 {
   "name": "react-native-notifyvisitors",
-  "version": "4.9.0",
+  "version": "4.9.1",
   "description": "React Native Notifyvisitors SDK for push notifications and surveys",
   "main": "index",
+  "swiftpmConfig": {
+    "name": "RNNotifyvisitors"
+  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -15,7 +18,8 @@
     "apns",
     "fcm",
     "gcm",
-    "notifyvisitors"
+    "notifyvisitors",
+    "nvecta"
   ],
   "author": "Siddharth Gupta",
   "license": "MIT",

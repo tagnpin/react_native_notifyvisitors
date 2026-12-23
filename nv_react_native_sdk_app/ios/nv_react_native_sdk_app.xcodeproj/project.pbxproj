@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		071065F8D3256D226C5A1001 /* notifyvisitorsNudges in Frameworks */ = {isa = PBXBuildFile; productRef = 545BA3EBA3EC2F0B6E13F2DB /* notifyvisitorsNudges */; };
 		0C80B921A6F3F58F76C31292 /* libPods-nv_react_native_sdk_app.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-nv_react_native_sdk_app.a */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		354DDD982F5FD70900C2EF91 /* NVSDKConfigModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 354DDD972F5FD70900C2EF91 /* NVSDKConfigModule.swift */; };
@@ -17,6 +18,7 @@
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		AB16722F1A78F00A3AC746F8 /* libPods-notifyvisitorsServiceExtension.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 125841BAE2E1BF0B4ED41350 /* libPods-notifyvisitorsServiceExtension.a */; };
 		B71E51D044013564E6D2BA27 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
+		F0F6EEC367F16DCAB9567859 /* notifyvisitors in Frameworks */ = {isa = PBXBuildFile; productRef = 64DBFC3334EF18A93B738DD8 /* notifyvisitors */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -78,6 +80,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				0C80B921A6F3F58F76C31292 /* libPods-nv_react_native_sdk_app.a in Frameworks */,
+				F0F6EEC367F16DCAB9567859 /* notifyvisitors in Frameworks */,
+				071065F8D3256D226C5A1001 /* notifyvisitorsNudges in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -197,6 +201,10 @@
 				3559C2122F050F0500EC14F6 /* PBXTargetDependency */,
 			);
 			name = nv_react_native_sdk_app;
+			packageProductDependencies = (
+				64DBFC3334EF18A93B738DD8 /* notifyvisitors */,
+				545BA3EBA3EC2F0B6E13F2DB /* notifyvisitorsNudges */,
+			);
 			productName = nv_react_native_sdk_app;
 			productReference = 13B07F961A680F5B00A75B9A /* nv_react_native_sdk_app.app */;
 			productType = "com.apple.product-type.application";
@@ -247,6 +255,9 @@
 				Base,
 			);
 			mainGroup = 83CBB9F61A601CBA00E9B192;
+			packageReferences = (
+				CA5B48D77A08659720C1CF6F /* XCRemoteSwiftPackageReference "nvecta-ios-sdk" */,
+			);
 			productRefGroup = 83CBBA001A601CBA00E9B192 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -302,9 +313,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-nv_react_native_sdk_app/Pods-nv_react_native_sdk_app-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-nv_react_native_sdk_app/Pods-nv_react_native_sdk_app-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -363,9 +378,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-nv_react_native_sdk_app/Pods-nv_react_native_sdk_app-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-nv_react_native_sdk_app/Pods-nv_react_native_sdk_app-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -423,7 +442,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 4.9.0;
+				MARKETING_VERSION = 4.9.1;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -459,7 +478,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 4.9.0;
+				MARKETING_VERSION = 4.9.1;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -506,7 +525,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 4.9.0;
+				MARKETING_VERSION = 4.9.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.notifyvisitors.rn.sdkapp.notifyvisitorsServiceExtension;
@@ -557,7 +576,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 4.9.0;
+				MARKETING_VERSION = 4.9.1;
 				MTL_FAST_MATH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.notifyvisitors.rn.sdkapp.notifyvisitorsServiceExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -750,6 +769,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		CA5B48D77A08659720C1CF6F /* XCRemoteSwiftPackageReference "nvecta-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/tagnpin/nvecta-ios-sdk.git";
+			requirement = {
+				kind = exactVersion;
+				version = 1.0.9;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		545BA3EBA3EC2F0B6E13F2DB /* notifyvisitorsNudges */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CA5B48D77A08659720C1CF6F /* XCRemoteSwiftPackageReference "nvecta-ios-sdk" */;
+			productName = notifyvisitorsNudges;
+		};
+		64DBFC3334EF18A93B738DD8 /* notifyvisitors */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CA5B48D77A08659720C1CF6F /* XCRemoteSwiftPackageReference "nvecta-ios-sdk" */;
+			productName = notifyvisitors;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 83CBB9F71A601CBA00E9B192 /* Project object */;
 }

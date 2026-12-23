@@ -46,7 +46,7 @@ jobs:
 
       APP_SCHEME: nv_react_native_sdk_app
       WORKSPACE: nv_react_native_sdk_app.xcworkspace
-      CONFIGURATION: app_store
+      CONFIGURATION: Release
       DEVELOPMENT_TEAM: 4JW4924F8P
 
       APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
@@ -100,15 +100,6 @@ jobs:
           rm -rf ~/Library/Developer/Xcode/DerivedData ios/build ios/Pods
           cd ios
           pod install --repo-update
-
-      # -------------------------------------------------
-      # 6️⃣ Increment iOS Build Number
-      # -------------------------------------------------
-      - name: 🔢 Increment Build Number
-        run: |
-          plutil -replace CFBundleVersion \
-            -string "${{ github.run_number }}" \
-            ios/${APP_SCHEME}/Info.plist
 
       # -------------------------------------------------
       # 7️⃣ Prepare Signing Assets (Certs & Profiles)
@@ -181,7 +172,10 @@ jobs:
       # 1️⃣2️⃣ Build, Archive & Export IPA
       # -------------------------------------------------
       - name: 🏗️ Build & Archive iOS App
+        id: archive
+        shell: bash
         run: |
+          set -eo pipefail
           cd ios
           mkdir -p build
 
@@ -193,16 +187,21 @@ jobs:
             -scheme "$APP_SCHEME" \
             -configuration "$CONFIGURATION"
 
+          # Both the app and its notification extension use CURRENT_PROJECT_VERSION.
           xcodebuild -workspace "$WORKSPACE" \
             -scheme "$APP_SCHEME" \
             -configuration "$CONFIGURATION" \
             -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
             -archivePath "$ARCHIVE_PATH" \
+            CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
             DEVELOPMENT_TEAM="$DEVELOPMENT_TEAM" \
             CODE_SIGN_STYLE=Manual \
             CODE_SIGN_IDENTITY="Apple Distribution" \
             -allowProvisioningUpdates \
             archive | xcpretty
+
+          test -s "$ARCHIVE_PATH/Info.plist" || { echo "::error::Missing archive Info.plist"; exit 1; }
 
           echo "📦 Exporting .ipa..."
           xcodebuild -exportArchive \
@@ -212,10 +211,20 @@ jobs:
             -allowProvisioningUpdates \
             -verbose | tee export.log
 
+          shopt -s nullglob
+          ipas=("$PWD"/build/export/*.ipa)
+          if [[ ${#ipas[@]} -ne 1 || ! -s "${ipas[0]}" ]]; then
+            echo "::error::Expected one non-empty IPA in $PWD/build/export"
+            exit 1
+          fi
+          echo "ipa=${ipas[0]}" >> "$GITHUB_OUTPUT"
+
       # -------------------------------------------------
       # 1️⃣3️⃣ Upload IPA to TestFlight (Fastlane)
       # -------------------------------------------------
       - name: 🚀 Upload IPA to TestFlight
+        env:
+          IPA_PATH: ${{ steps.archive.outputs.ipa }}
         run: |
           echo "$APP_STORE_CONNECT_API_KEY_BASE64" | base64 --decode > AuthKey.p8
 
@@ -234,7 +243,7 @@ jobs:
 
           fastlane deliver \
             --api_key_path fastlane_api_key.json \
-            --ipa ios/build/export/*.ipa \
+            --ipa "$IPA_PATH" \
             --skip_screenshots \
             --skip_metadata \
             --run_precheck_before_submit false \
@@ -248,4 +257,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ios-release-ipa
-          path: ios/build/export/*.ipa
+          path: ${{ steps.archive.outputs.ipa }}

@@ -18,6 +18,11 @@ The iOS integration consists of the following steps:
 5. Verify the integration
 6. Configure Push Notifications (optional)
 
+> **Choose one integration method**
+>
+> - **Version 4.9.0 and later:** [Simplified Integration](#option-1-simplified-integration-recommended) is recommended for new integrations. The SDK handles lifecycle and deep-link callbacks automatically.
+> - **All versions:** [Manual Integration](#option-2-manual-integration) uses `nvInitialize()` and requires you to forward callbacks. Existing apps can keep this setup when upgrading.
+
 ---
 
 ## Prerequisites
@@ -26,7 +31,7 @@ Before proceeding, ensure that:
 
 - React Native is installed and configured.
 - Xcode is installed.
-- CocoaPods is installed.
+- Your app uses CocoaPods or React Native Swift Package Manager (SwiftPM).
 - The NotifyVisitors React Native plugin has been installed in your React Native app.
 - You have your **Brand ID** and **Secret Key** from the NVECTA Dashboard.
 
@@ -34,23 +39,74 @@ Before proceeding, ensure that:
 
 ## 1. Install iOS Dependencies
 
+Choose the dependency manager your React Native app uses. Both initialization methods work with CocoaPods. Starting with version 4.9.1, both also work with the SwiftPM options below.
+
+### CocoaPods
+
+Existing apps can keep their `Podfile` unchanged. For upgrading to `react_native_notifyvisitors` plugin version `4.9.1` or later, CocoaPods installs the React Native bridges.
+
 From the root directory of your `React Native application` project, install the iOS dependencies by running:
 
 ```bash
 npx pod-install ios
 ```
 
+### React Native SwiftPM
+
+For apps already using [React Native SwiftPM](https://reactnative.dev/blog/2026/12/09/react-native-0.89#swift-package-manager-default-for-new-projects), run this command from the app's `ios` directory after installing the npm package.
+
+```bash
+npx react-native spm update
+```
+
+The plugin's `Package.swift` uses React Native's generated `xcframeworks` package. React Native autolinks `RNNotifyvisitors`. This path requires Xcode 26 or later with Swift tools 6.2. It needs no Podfile flag or manual SDK installation.
+
+### CocoaPods bridge with SwiftPM SDKs (optional)
+
+Starting with 4.9.1, you can keep the React Native bridge on CocoaPods and use SwiftPM for both native SDKs. Use Xcode 26 or later with Swift tools 6.2.
+
+1. In `ios/Podfile`, add this line above the first app target, before `use_native_modules!`. Keep the existing `react_native_post_install` call.
+
+   ```ruby
+   ENV['NOTIFYVISITORS_USE_SPM'] = '1'
+   ```
+
+2. Remove any explicit `pod 'notifyvisitors'` and `pod 'notifyvisitorsNudges'` entries from the app target. Run `npx pod-install ios` from the app root.
+
+During installation, the plugin adds or reuses [nvecta-ios-sdk](https://github.com/tagnpin/nvecta-ios-sdk) at exact version `1.0.9` and links **notifyvisitors** and **notifyvisitorsNudges** to each iOS app target using the bridge. No manual Xcode setup is required. Keep the notification service extension configuration separate.
+
+If the project already uses a different package version or links the overlapping `NVECTASDK` product, resolve the conflict before rerunning the install.
+
+> **Archiving:** Use the scheme's Archive configuration or specify an existing build configuration such as `-configuration Release` in CI. An undefined configuration can cause duplicate XCFramework signatures.
+
+To return to CocoaPods, remove the Podfile flag, unlink both products from the app target in Xcode and rerun `npx pod-install ios`. Keep any package products used by other targets.
+
 ---
 
 ## 2. Configure SDK Credentials
 
-Open the iOS project using:
+For React Native SwiftPM, open the app's Xcode project. For CocoaPods, open the workspace.
 
 ```text
 ios/<YourReactNativeAppName>.xcworkspace
 ```
 
-Open **Info.plist** and add the following keys.
+### Push Category (Required)
+
+Both **Simplified Integration** and **Manual Integration** require this entry in the top-level `<dict>` of the main app's `Info.plist`.
+
+```xml
+<key>nvPushCategory</key>
+<string>nvpush</string>
+```
+
+### Simplified Integration (4.9.0 and later)
+
+Pass your Brand ID and Secret Key to `NVConfiguration` when you [register the SDK](#option-1-simplified-integration-recommended). You do not need to add `nvBrandID` or `nvSecretKey` to `Info.plist` for SDK initialization.
+
+### Manual Integration (all versions)
+
+`RNNotifyvisitors.nvInitialize()` reads your credentials from the main app's **Info.plist**. Add the following keys.
 
 ```xml
 <key>nvBrandID</key>
@@ -58,18 +114,14 @@ Open **Info.plist** and add the following keys.
 
 <key>nvSecretKey</key>
 <string>YOUR_SECRET_KEY</string>
-
-<key>nvPushCategory</key>
-<string>nvpush</string>
 ```
 
-### SDK Configuration
+### Manual Integration Credentials
 
 | Key              | Type   | Description                                                  |
 | ---------------- | ------ | ------------------------------------------------------------ |
 | `nvBrandID`      | Number | Your NotifyVisitors Brand ID                                 |
 | `nvSecretKey`    | String | Your NotifyVisitors Secret Key                               |
-| `nvPushCategory` | String | Push notification category. Use the default value: `nvpush`. |
 
 > **Tip**
 >
@@ -81,7 +133,7 @@ Open **Info.plist** and add the following keys.
 
 ## 🔑 Where can I find my `BrandID` and `Encryption Key`?
 
-Replace `YOUR_NVECTA_BRAND_ID` and `YOUR_NVECTA_BRAND_SECRET_KEY` with your actual NVECTA credentials.
+Use your numeric Brand ID and Encryption Key as the `brandID` and `secretKey` in `NVConfiguration`, or as `nvBrandID` and `nvSecretKey` in `Info.plist` for Manual Integration.
 
 You can obtain these credentials in one of the following ways:
 
@@ -106,11 +158,13 @@ The SDK uses iOS application lifecycle callbacks to support:
 
 ### Import the SDK
 
-Before calling any NotifyVisitors APIs from your `AppDelegate`, import the SDK.
+For React Native SwiftPM, add `import RNNotifyvisitors` to a Swift AppDelegate or `@import RNNotifyvisitors;` to an Objective-C AppDelegate. Continue with **AppDelegate Integration** below.
+
+For either CocoaPods setup, use the following instructions.
 
 ### Swift
 
-If your Swift `AppDelegate` cannot access `NotifyvisitorsPlugin`, create an **Objective-C Bridging Header** and import:
+If your Swift `AppDelegate` cannot access `RNNotifyvisitors`, add the following import to your existing **Objective-C Bridging Header** or create one:
 
 ```objc
 #import "RNNotifyvisitors.h"
@@ -155,9 +209,72 @@ Import the SDK header in `AppDelegate.m`:
 
 ### AppDelegate Integration
 
-Forward the following callbacks from your `AppDelegate`.
+Initialize the SDK once in `application(_:didFinishLaunchingWithOptions:)`. Keep your existing React Native startup code and use only one of the following options.
 
-### Swift
+### Option 1: Simplified Integration (Recommended)
+
+**Requires `react-native-notifyvisitors` 4.9.0 or later.**
+
+Create an `NVConfiguration` and pass it to `RNNotifyvisitors`. Replace `1234` and `YOUR_SECRET_KEY` with your NVECTA credentials.
+
+#### Swift
+
+In `AppDelegate.swift`, insert this code after `factory.startReactNative(...)` and before `return true`. If your AppDelegate returns the result of `super.application(...)`, insert it before that return instead.
+
+```swift
+let config = NVConfiguration()
+config.brandID = 1234
+config.secretKey = "YOUR_SECRET_KEY"
+#if DEBUG
+config.appMode = "debug"
+#else
+config.appMode = "live"
+#endif
+
+RNNotifyvisitors.nvRegister(withConfiguration: config)
+```
+
+<details>
+<summary>Objective-C</summary>
+
+In `AppDelegate.m` or `AppDelegate.mm`, insert this code inside `application:didFinishLaunchingWithOptions:` before returning from the method. Keep your React Native module name, initial properties and call to `super` unchanged.
+
+```objective-c
+NVConfiguration *config = [[NVConfiguration alloc] init];
+config.brandID = 1234;
+config.secretKey = @"YOUR_SECRET_KEY";
+#if DEBUG
+config.appMode = @"debug";
+#else
+config.appMode = @"live";
+#endif
+
+[RNNotifyvisitors nvRegisterWithConfiguration:config];
+```
+
+</details>
+
+#### Configuration Properties
+
+| Property    | Description                                                 |
+| ----------- | ----------------------------------------------------------- |
+| `brandID`   | Your NVECTA Brand ID, a positive integer.                   |
+| `secretKey` | Your non-empty NVECTA Encryption Key.                       |
+| `appMode`   | Use `debug` for Debug builds and `live` for Release builds. |
+
+> **Upgrading from Manual Integration**
+>
+> Replace `nvInitialize()` with the registration code above. Remove only the manual calls that forward lifecycle, deep-link and notification callbacks to NVECTA. Keep any handling your app, React Native or other SDKs need.
+>
+> If you use push notifications, keep [push registration](./ios-push-integration.md#21-register-for-push-notifications) after SDK initialization. The SDK handles APNs and notification delegate forwarding automatically.
+
+Continue to [Verify the Integration](#4-verify-the-integration).
+
+### Option 2: Manual Integration
+
+Use the credentials in `Info.plist` and forward the following callbacks from your `AppDelegate`. Keep your project's existing React Native startup code, module name and bundle URL configuration.
+
+#### Swift
 
 ```swift
 import UIKit
@@ -265,7 +382,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 </details>
 
-### Lifecycle Methods
+#### Lifecycle Methods
 
 | Method                             | Description                                                          |
 | ---------------------------------- | -------------------------------------------------------------------- |
@@ -278,7 +395,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 > **Note**
 >
-> These lifecycle callbacks are required for proper SDK functionality, including analytics, session tracking, and deep-link processing.
+> Manual Integration requires these callbacks for analytics, session tracking and deep-link processing. Simplified Integration handles them automatically.
 
 ---
 
@@ -315,22 +432,24 @@ Verify the following after app launch:
 
 If the SDK does not initialize correctly:
 
-1. Verify that `RNNotifyvisitors.nvInitialize()` is called from `didFinishLaunchingWithOptions`.
-2. Ensure all required lifecycle callbacks are forwarded to the SDK.
-3. Run:
+1. Check that `didFinishLaunchingWithOptions` calls exactly one initialization method.
+2. For **Simplified Integration**, check the Brand ID, Secret Key and app mode passed to `nvRegister(withConfiguration:)`. For **Manual Integration**, check the `Info.plist` values, the call to `nvInitialize()` and the forwarded callbacks.
+3. Start Metro and run the iOS app in separate terminals from the app root.
 
 ```bash
 npm start
 npm run ios
 ```
 
-4. Reinstall CocoaPods dependencies:
-
-```bash
-npx pod-install ios
-```
+4. Follow [Step 1](#1-install-ios-dependencies) to refresh dependencies for your chosen setup. For either SwiftPM option, verify that Xcode resolves `nvecta-ios-sdk` and embeds both SDK frameworks in the main app.
 
 5. Clean and rebuild the project in Xcode.
+
+---
+
+## 🔐 Mobile Measurement Partner (MMP) – IDFA Support
+
+For IDFA-based attribution with NVECTA as your Mobile Measurement Partner (MMP), install the optional `react_native_nvecta_ads_tracker` package with `npm install react_native_nvecta_ads_tracker`. Follow the package guide to configure App Tracking Transparency (ATT) and IDFA. [React native ads tracker integration guide](https://github.com/tagnpin/react_native_nvecta_ads_tracker#readme)
 
 ---
 

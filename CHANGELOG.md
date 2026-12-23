@@ -1,5 +1,15 @@
 ## CHANGE LOG
 
+### Version 4.9.1 _(December 22, 2026)_
+
+---
+
+- iOS Updates:
+  - Added React Native SwiftPM autolinking and optional SwiftPM SDKs to install reaquired native dependency into iOS Platform.
+  - System events optimised
+- Minor bug fixes
+- Code optimisation and performance enhancement.
+
 ### Version 4.9.0 _(November 18, 2026)_
 
 ---

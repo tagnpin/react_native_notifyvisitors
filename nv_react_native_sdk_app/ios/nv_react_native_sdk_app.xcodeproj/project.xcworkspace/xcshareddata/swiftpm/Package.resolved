@@ -1,0 +1,15 @@
+{
+  "originHash" : "dcedeef643bb7de1b3e42c01edec498e94b85faa3e18dd39f7eb3525295dd27b",
+  "pins" : [
+    {
+      "identity" : "nvecta-ios-sdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/tagnpin/nvecta-ios-sdk.git",
+      "state" : {
+        "revision" : "00f60c77aaf783a86ad41b459704e904d43b4cf5",
+        "version" : "1.0.9"
+      }
+    }
+  ],
+  "version" : 3
+}
